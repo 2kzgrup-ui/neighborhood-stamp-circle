@@ -10,33 +10,239 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ClienteRouteImport } from './routes/cliente'
+import { Route as ComercianteRouteImport } from './routes/comerciante'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAssinaturasRouteImport } from './routes/admin.assinaturas'
+import { Route as AdminClientesRouteImport } from './routes/admin.clientes'
+import { Route as AdminEstabelecimentosRouteImport } from './routes/admin.estabelecimentos'
+import { Route as ClienteIndexRouteImport } from './routes/cliente.index'
+import { Route as ClienteCadastroRouteImport } from './routes/cliente.cadastro'
+import { Route as ClienteRecompensasRouteImport } from './routes/cliente.recompensas'
+import { Route as ComercianteIndexRouteImport } from './routes/comerciante.index'
+import { Route as ComercianteCartoesRouteImport } from './routes/comerciante.cartoes'
+import { Route as ComercianteClientesRouteImport } from './routes/comerciante.clientes'
+import { Route as ComercianteEstabelecimentoRouteImport } from './routes/comerciante.estabelecimento'
+import { Route as ComercianteHistoricoRouteImport } from './routes/comerciante.historico'
+import { Route as ComercianteRecompensasRouteImport } from './routes/comerciante.recompensas'
+import { Route as ClienteCartaoCardIdRouteImport } from './routes/cliente.cartao.$cardId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClienteRoute = ClienteRouteImport.update({
+  id: '/cliente',
+  path: '/cliente',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComercianteRoute = ComercianteRouteImport.update({
+  id: '/comerciante',
+  path: '/comerciante',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAssinaturasRoute = AdminAssinaturasRouteImport.update({
+  id: '/assinaturas',
+  path: '/assinaturas',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminClientesRoute = AdminClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminEstabelecimentosRoute = AdminEstabelecimentosRouteImport.update({
+  id: '/estabelecimentos',
+  path: '/estabelecimentos',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ClienteIndexRoute = ClienteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClienteRoute,
+} as any)
+const ClienteCadastroRoute = ClienteCadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
+  getParentRoute: () => ClienteRoute,
+} as any)
+const ClienteRecompensasRoute = ClienteRecompensasRouteImport.update({
+  id: '/recompensas',
+  path: '/recompensas',
+  getParentRoute: () => ClienteRoute,
+} as any)
+const ComercianteIndexRoute = ComercianteIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ComercianteRoute,
+} as any)
+const ComercianteCartoesRoute = ComercianteCartoesRouteImport.update({
+  id: '/cartoes',
+  path: '/cartoes',
+  getParentRoute: () => ComercianteRoute,
+} as any)
+const ComercianteClientesRoute = ComercianteClientesRouteImport.update({
+  id: '/clientes',
+  path: '/clientes',
+  getParentRoute: () => ComercianteRoute,
+} as any)
+const ComercianteEstabelecimentoRoute =
+  ComercianteEstabelecimentoRouteImport.update({
+    id: '/estabelecimento',
+    path: '/estabelecimento',
+    getParentRoute: () => ComercianteRoute,
+  } as any)
+const ComercianteHistoricoRoute = ComercianteHistoricoRouteImport.update({
+  id: '/historico',
+  path: '/historico',
+  getParentRoute: () => ComercianteRoute,
+} as any)
+const ComercianteRecompensasRoute = ComercianteRecompensasRouteImport.update({
+  id: '/recompensas',
+  path: '/recompensas',
+  getParentRoute: () => ComercianteRoute,
+} as any)
+const ClienteCartaoCardIdRoute = ClienteCartaoCardIdRouteImport.update({
+  id: '/cartao/$cardId',
+  path: '/cartao/$cardId',
+  getParentRoute: () => ClienteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/cliente': typeof ClienteRouteWithChildren
+  '/comerciante': typeof ComercianteRouteWithChildren
+  '/admin/assinaturas': typeof AdminAssinaturasRoute
+  '/admin/clientes': typeof AdminClientesRoute
+  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
+  '/cliente/cadastro': typeof ClienteCadastroRoute
+  '/cliente/recompensas': typeof ClienteRecompensasRoute
+  '/comerciante/cartoes': typeof ComercianteCartoesRoute
+  '/comerciante/clientes': typeof ComercianteClientesRoute
+  '/comerciante/estabelecimento': typeof ComercianteEstabelecimentoRoute
+  '/comerciante/historico': typeof ComercianteHistoricoRoute
+  '/comerciante/recompensas': typeof ComercianteRecompensasRoute
+  '/admin/': typeof AdminIndexRoute
+  '/cliente/': typeof ClienteIndexRoute
+  '/comerciante/': typeof ComercianteIndexRoute
+  '/cliente/cartao/$cardId': typeof ClienteCartaoCardIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin/assinaturas': typeof AdminAssinaturasRoute
+  '/admin/clientes': typeof AdminClientesRoute
+  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
+  '/cliente/cadastro': typeof ClienteCadastroRoute
+  '/cliente/recompensas': typeof ClienteRecompensasRoute
+  '/comerciante/cartoes': typeof ComercianteCartoesRoute
+  '/comerciante/clientes': typeof ComercianteClientesRoute
+  '/comerciante/estabelecimento': typeof ComercianteEstabelecimentoRoute
+  '/comerciante/historico': typeof ComercianteHistoricoRoute
+  '/comerciante/recompensas': typeof ComercianteRecompensasRoute
+  '/admin': typeof AdminIndexRoute
+  '/cliente': typeof ClienteIndexRoute
+  '/comerciante': typeof ComercianteIndexRoute
+  '/cliente/cartao/$cardId': typeof ClienteCartaoCardIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/cliente': typeof ClienteRouteWithChildren
+  '/comerciante': typeof ComercianteRouteWithChildren
+  '/admin/assinaturas': typeof AdminAssinaturasRoute
+  '/admin/clientes': typeof AdminClientesRoute
+  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
+  '/cliente/cadastro': typeof ClienteCadastroRoute
+  '/cliente/recompensas': typeof ClienteRecompensasRoute
+  '/comerciante/cartoes': typeof ComercianteCartoesRoute
+  '/comerciante/clientes': typeof ComercianteClientesRoute
+  '/comerciante/estabelecimento': typeof ComercianteEstabelecimentoRoute
+  '/comerciante/historico': typeof ComercianteHistoricoRoute
+  '/comerciante/recompensas': typeof ComercianteRecompensasRoute
+  '/admin/': typeof AdminIndexRoute
+  '/cliente/': typeof ClienteIndexRoute
+  '/comerciante/': typeof ComercianteIndexRoute
+  '/cliente/cartao/$cardId': typeof ClienteCartaoCardIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/cliente'
+    | '/comerciante'
+    | '/admin/assinaturas'
+    | '/admin/clientes'
+    | '/admin/estabelecimentos'
+    | '/cliente/cadastro'
+    | '/cliente/recompensas'
+    | '/comerciante/cartoes'
+    | '/comerciante/clientes'
+    | '/comerciante/estabelecimento'
+    | '/comerciante/historico'
+    | '/comerciante/recompensas'
+    | '/admin/'
+    | '/cliente/'
+    | '/comerciante/'
+    | '/cliente/cartao/$cardId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin/assinaturas'
+    | '/admin/clientes'
+    | '/admin/estabelecimentos'
+    | '/cliente/cadastro'
+    | '/cliente/recompensas'
+    | '/comerciante/cartoes'
+    | '/comerciante/clientes'
+    | '/comerciante/estabelecimento'
+    | '/comerciante/historico'
+    | '/comerciante/recompensas'
+    | '/admin'
+    | '/cliente'
+    | '/comerciante'
+    | '/cliente/cartao/$cardId'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/cliente'
+    | '/comerciante'
+    | '/admin/assinaturas'
+    | '/admin/clientes'
+    | '/admin/estabelecimentos'
+    | '/cliente/cadastro'
+    | '/cliente/recompensas'
+    | '/comerciante/cartoes'
+    | '/comerciante/clientes'
+    | '/comerciante/estabelecimento'
+    | '/comerciante/historico'
+    | '/comerciante/recompensas'
+    | '/admin/'
+    | '/cliente/'
+    | '/comerciante/'
+    | '/cliente/cartao/$cardId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  ClienteRoute: typeof ClienteRouteWithChildren
+  ComercianteRoute: typeof ComercianteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +254,188 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cliente': {
+      id: '/cliente'
+      path: '/cliente'
+      fullPath: '/cliente'
+      preLoaderRoute: typeof ClienteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comerciante': {
+      id: '/comerciante'
+      path: '/comerciante'
+      fullPath: '/comerciante'
+      preLoaderRoute: typeof ComercianteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/assinaturas': {
+      id: '/admin/assinaturas'
+      path: '/assinaturas'
+      fullPath: '/admin/assinaturas'
+      preLoaderRoute: typeof AdminAssinaturasRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/clientes': {
+      id: '/admin/clientes'
+      path: '/clientes'
+      fullPath: '/admin/clientes'
+      preLoaderRoute: typeof AdminClientesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/estabelecimentos': {
+      id: '/admin/estabelecimentos'
+      path: '/estabelecimentos'
+      fullPath: '/admin/estabelecimentos'
+      preLoaderRoute: typeof AdminEstabelecimentosRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/cliente/': {
+      id: '/cliente/'
+      path: '/'
+      fullPath: '/cliente/'
+      preLoaderRoute: typeof ClienteIndexRouteImport
+      parentRoute: typeof ClienteRoute
+    }
+    '/cliente/cadastro': {
+      id: '/cliente/cadastro'
+      path: '/cadastro'
+      fullPath: '/cliente/cadastro'
+      preLoaderRoute: typeof ClienteCadastroRouteImport
+      parentRoute: typeof ClienteRoute
+    }
+    '/cliente/recompensas': {
+      id: '/cliente/recompensas'
+      path: '/recompensas'
+      fullPath: '/cliente/recompensas'
+      preLoaderRoute: typeof ClienteRecompensasRouteImport
+      parentRoute: typeof ClienteRoute
+    }
+    '/comerciante/': {
+      id: '/comerciante/'
+      path: '/'
+      fullPath: '/comerciante/'
+      preLoaderRoute: typeof ComercianteIndexRouteImport
+      parentRoute: typeof ComercianteRoute
+    }
+    '/comerciante/cartoes': {
+      id: '/comerciante/cartoes'
+      path: '/cartoes'
+      fullPath: '/comerciante/cartoes'
+      preLoaderRoute: typeof ComercianteCartoesRouteImport
+      parentRoute: typeof ComercianteRoute
+    }
+    '/comerciante/clientes': {
+      id: '/comerciante/clientes'
+      path: '/clientes'
+      fullPath: '/comerciante/clientes'
+      preLoaderRoute: typeof ComercianteClientesRouteImport
+      parentRoute: typeof ComercianteRoute
+    }
+    '/comerciante/estabelecimento': {
+      id: '/comerciante/estabelecimento'
+      path: '/estabelecimento'
+      fullPath: '/comerciante/estabelecimento'
+      preLoaderRoute: typeof ComercianteEstabelecimentoRouteImport
+      parentRoute: typeof ComercianteRoute
+    }
+    '/comerciante/historico': {
+      id: '/comerciante/historico'
+      path: '/historico'
+      fullPath: '/comerciante/historico'
+      preLoaderRoute: typeof ComercianteHistoricoRouteImport
+      parentRoute: typeof ComercianteRoute
+    }
+    '/comerciante/recompensas': {
+      id: '/comerciante/recompensas'
+      path: '/recompensas'
+      fullPath: '/comerciante/recompensas'
+      preLoaderRoute: typeof ComercianteRecompensasRouteImport
+      parentRoute: typeof ComercianteRoute
+    }
+    '/cliente/cartao/$cardId': {
+      id: '/cliente/cartao/$cardId'
+      path: '/cartao/$cardId'
+      fullPath: '/cliente/cartao/$cardId'
+      preLoaderRoute: typeof ClienteCartaoCardIdRouteImport
+      parentRoute: typeof ClienteRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminAssinaturasRoute: typeof AdminAssinaturasRoute
+  AdminClientesRoute: typeof AdminClientesRoute
+  AdminEstabelecimentosRoute: typeof AdminEstabelecimentosRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAssinaturasRoute: AdminAssinaturasRoute,
+  AdminClientesRoute: AdminClientesRoute,
+  AdminEstabelecimentosRoute: AdminEstabelecimentosRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface ClienteRouteChildren {
+  ClienteCadastroRoute: typeof ClienteCadastroRoute
+  ClienteRecompensasRoute: typeof ClienteRecompensasRoute
+  ClienteIndexRoute: typeof ClienteIndexRoute
+  ClienteCartaoCardIdRoute: typeof ClienteCartaoCardIdRoute
+}
+
+const ClienteRouteChildren: ClienteRouteChildren = {
+  ClienteCadastroRoute: ClienteCadastroRoute,
+  ClienteRecompensasRoute: ClienteRecompensasRoute,
+  ClienteIndexRoute: ClienteIndexRoute,
+  ClienteCartaoCardIdRoute: ClienteCartaoCardIdRoute,
+}
+
+const ClienteRouteWithChildren =
+  ClienteRoute._addFileChildren(ClienteRouteChildren)
+
+interface ComercianteRouteChildren {
+  ComercianteCartoesRoute: typeof ComercianteCartoesRoute
+  ComercianteClientesRoute: typeof ComercianteClientesRoute
+  ComercianteEstabelecimentoRoute: typeof ComercianteEstabelecimentoRoute
+  ComercianteHistoricoRoute: typeof ComercianteHistoricoRoute
+  ComercianteRecompensasRoute: typeof ComercianteRecompensasRoute
+  ComercianteIndexRoute: typeof ComercianteIndexRoute
+}
+
+const ComercianteRouteChildren: ComercianteRouteChildren = {
+  ComercianteCartoesRoute: ComercianteCartoesRoute,
+  ComercianteClientesRoute: ComercianteClientesRoute,
+  ComercianteEstabelecimentoRoute: ComercianteEstabelecimentoRoute,
+  ComercianteHistoricoRoute: ComercianteHistoricoRoute,
+  ComercianteRecompensasRoute: ComercianteRecompensasRoute,
+  ComercianteIndexRoute: ComercianteIndexRoute,
+}
+
+const ComercianteRouteWithChildren = ComercianteRoute._addFileChildren(
+  ComercianteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  ClienteRoute: ClienteRouteWithChildren,
+  ComercianteRoute: ComercianteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

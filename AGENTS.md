@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All saved data goes through `src/lib/store.ts` (browser storage today). Screens never touch storage directly, so moving to Lovable Cloud replaces one module.
+- Business rules (stamps, redemption, card issuing, registration) are pure functions in `src/lib/loyalty.ts` that throw `LoyaltyError` with a user-facing Portuguese message; screens call them via `run()` + `attempt()`. Each rule has a test in `src/test/loyalty.test.ts`.
+- Wallet, QR Code and NFC integrations plug in through the interfaces and `providers` registry in `src/lib/integrations.ts`; UI reads `isIntegrationAvailable()` and must show unregistered ones as planned, never as working.
+- Plans, statuses, card themes and labels live in `src/lib/catalog.ts`; card theme colors are CSS in `src/styles.css` under `.loyalty-card[data-theme]`.
+- Route files export only `Route`; shared components live in `src/components/app/`. UI copy is Brazilian Portuguese.
+- The "current" customer and establishment are a demo session picker (no sign-in yet); real auth must replace `session` in the store.

@@ -5,7 +5,7 @@ import { pageHead } from "@/lib/head";
 import { cardViews, currentCustomer, type CardView } from "@/lib/selectors";
 import { useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/cliente/recompensas")({
+export const Route = createFileRoute("/_authenticated/cliente/recompensas")({
   head: () =>
     pageHead("Minhas recompensas — Selly", "Recompensas prontas para resgatar e as que estão a caminho."),
   component: Recompensas,

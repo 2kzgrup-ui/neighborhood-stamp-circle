@@ -4,12 +4,11 @@ import { useState } from "react";
 import { PageHeader } from "@/components/app/bits";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
-import { formatDate } from "@/lib/catalog";
+import { formatDate, onlyDigits } from "@/lib/catalog";
 import { pageHead } from "@/lib/head";
-import { onlyDigits, setCustomerActive } from "@/lib/loyalty";
-import { run, useAppData } from "@/lib/store";
+import { api, attempt, useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/admin/clientes")({
+export const Route = createFileRoute("/_authenticated/admin/clientes")({
   head: () => pageHead("Clientes — Selly", "Gerencie os clientes cadastrados na plataforma."),
   component: Clientes,
 });
@@ -53,7 +52,7 @@ function Clientes() {
                 {c.active ? "Ativo" : "Bloqueado"}
                 <Switch
                   checked={c.active}
-                  onCheckedChange={(active) => run((d) => setCustomerActive(d, c.id, active))}
+                  onCheckedChange={(active) => void attempt(() => api.adminSetCustomerActive(c.id, active))}
                   aria-label={`${c.name} ativo`}
                 />
               </label>

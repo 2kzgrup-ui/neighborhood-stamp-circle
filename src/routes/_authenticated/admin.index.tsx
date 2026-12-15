@@ -1,12 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { IntegrationsPanel, MovementList, PageHeader, StatCard } from "@/components/app/bits";
-import { Button } from "@/components/ui/button";
 import { formatMoney, planOf } from "@/lib/catalog";
 import { pageHead } from "@/lib/head";
 import { countMovements } from "@/lib/selectors";
-import { resetData, useAppData } from "@/lib/store";
+import { useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/admin/")({
+export const Route = createFileRoute("/_authenticated/admin/")({
   head: () =>
     pageHead("Indicadores da plataforma — Selly", "Visão geral de estabelecimentos, clientes, selos e assinaturas."),
   component: Indicadores,
@@ -64,15 +63,6 @@ function Indicadores() {
       </p>
       <IntegrationsPanel />
 
-      <div className="mt-10 rounded-2xl border border-dashed p-5">
-        <p className="text-sm text-muted-foreground">
-          Os dados desta demonstração ficam salvos neste navegador. Você pode voltar aos dados de
-          exemplo quando quiser.
-        </p>
-        <Button variant="outline" className="mt-3 rounded-full" onClick={resetData}>
-          Restaurar dados de exemplo
-        </Button>
-      </div>
     </>
   );
 }

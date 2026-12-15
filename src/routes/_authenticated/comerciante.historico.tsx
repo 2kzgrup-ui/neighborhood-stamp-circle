@@ -6,7 +6,7 @@ import { currentEstablishment } from "@/lib/selectors";
 import { useAppData } from "@/lib/store";
 import type { MovementType } from "@/lib/types";
 
-export const Route = createFileRoute("/comerciante/historico")({
+export const Route = createFileRoute("/_authenticated/comerciante/historico")({
   validateSearch: (search: Record<string, unknown>): { tipo?: string } => {
     const tipo = search["tipo"];
     return typeof tipo === "string" && tipo ? { tipo } : {};
@@ -31,7 +31,7 @@ function Historico() {
   );
   return (
     <>
-      <PageHeader title="Histórico" subtitle={`${movements.length} movimentações`} />
+      <PageHeader title="Histórico" subtitle="As movimentações mais recentes do estabelecimento." />
       <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1">
         <Link to="/comerciante/historico" search={{}} data-on={!active} className={chip}>
           Todas

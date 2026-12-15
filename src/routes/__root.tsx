@@ -13,7 +13,9 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Toaster } from "../components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { hydrateStore } from "../lib/store";
+import { supabase } from "../integrations/supabase/client";
+import { setAuthSession } from "../lib/session";
+import { bindQueryClient } from "../lib/store";
 
 function NotFoundComponent() {
   return (
@@ -126,9 +128,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
   useEffect(() => {
-    hydrateStore();
-  }, []);
+    bindQueryClient(queryClient);
+    void supabase.auth.getSession().then(({ data }) => setAuthSession(data.session));
+    // The app's single auth listener: keeps the session current and refreshes on identity changes.
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      setAuthSession(session);
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [queryClient, router]);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/head";
 import { cardViews, countMovements, currentEstablishment } from "@/lib/selectors";
 import { useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/comerciante/")({
+export const Route = createFileRoute("/_authenticated/comerciante/")({
   head: () =>
     pageHead("Painel do comerciante — Selly", "Resumo de clientes, selos e recompensas do seu estabelecimento."),
   component: Painel,

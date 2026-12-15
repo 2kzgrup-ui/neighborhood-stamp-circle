@@ -1,25 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Plus, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { useState } from "react";
 import { PageHeader } from "@/components/app/bits";
-import { EstablishmentForm } from "@/components/app/establishment-form";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { formatDate, planOf } from "@/lib/catalog";
 import { pageHead } from "@/lib/head";
-import { registerEstablishment, setEstablishmentActive } from "@/lib/loyalty";
-import { attempt, run, useAppData } from "@/lib/store";
+import { api, attempt, useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/admin/estabelecimentos")({
+export const Route = createFileRoute("/_authenticated/admin/estabelecimentos")({
   head: () =>
     pageHead("Estabelecimentos — Selly", "Gerencie os estabelecimentos cadastrados na plataforma."),
   component: Estabelecimentos,
@@ -28,7 +17,6 @@ export const Route = createFileRoute("/admin/estabelecimentos")({
 function Estabelecimentos() {
   const data = useAppData();
   const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
   const term = query.trim().toLowerCase();
   const list = data.establishments.filter(
     (e) => !term || `${e.name} ${e.category} ${e.ownerName}`.toLowerCase().includes(term),
@@ -38,27 +26,7 @@ function Estabelecimentos() {
       <PageHeader
         title="Estabelecimentos"
         subtitle={`${data.establishments.length} cadastrados`}
-        action={
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <Button className="h-11 rounded-full px-6">
-                <Plus /> Novo estabelecimento
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-h-[92vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle>Novo estabelecimento</DialogTitle>
-                <DialogDescription>Começa no plano Grátis, em período de teste.</DialogDescription>
-              </DialogHeader>
-              <EstablishmentForm
-                idPrefix="admin"
-                submitLabel="Cadastrar"
-                onSubmit={(input) => {
-                  if (attempt(() => run((d) => registerEstablishment(d, input)), "Estabelecimento cadastrado.")) {
-                    setOpen(false);
-                  }
-                }}
-              />
+      />
             </DialogContent>
           </Dialog>
         }
@@ -86,7 +54,7 @@ function Estabelecimentos() {
                 {e.active ? "Ativo" : "Suspenso"}
                 <Switch
                   checked={e.active}
-                  onCheckedChange={(active) => run((d) => setEstablishmentActive(d, e.id, active))}
+                  onCheckedChange={(active) => void attempt(() => api.adminSetEstablishmentActive(e.id, active))}
                   aria-label={`${e.name} ativo`}
                 />
               </label>

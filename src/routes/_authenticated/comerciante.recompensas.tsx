@@ -13,11 +13,10 @@ import {
 } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { pageHead } from "@/lib/head";
-import { createReward, setRewardActive } from "@/lib/loyalty";
 import { countMovements, currentEstablishment } from "@/lib/selectors";
-import { attempt, run, useAppData } from "@/lib/store";
+import { api, attempt, useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/comerciante/recompensas")({
+export const Route = createFileRoute("/_authenticated/comerciante/recompensas")({
   head: () =>
     pageHead("Recompensas — Selly", "Gerencie as recompensas oferecidas nos seus cartões fidelidade."),
   component: Recompensas,
@@ -33,10 +32,10 @@ function Recompensas() {
   const establishmentId = establishment.id;
   const rewards = data.rewards.filter((r) => r.establishmentId === establishmentId);
 
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
-    const ok = attempt(
-      () => run((d) => createReward(d, { establishmentId, name, description })),
+    const ok = await attempt(
+      () => api.createReward(establishmentId, name, description),
       "Recompensa criada.",
     );
     if (ok) {
@@ -63,7 +62,7 @@ function Recompensas() {
                 <DialogTitle>Nova recompensa</DialogTitle>
                 <DialogDescription>O que o cliente ganha ao completar um cartão.</DialogDescription>
               </DialogHeader>
-              <form onSubmit={submit} className="grid gap-4">
+              <form onSubmit={(event) => void submit(event)} className="grid gap-4">
                 <TextField id="recompensa-nome" label="Nome" value={name} onChange={setName} placeholder="Ex.: Café grátis" required />
                 <TextField id="recompensa-detalhe" label="Detalhes (opcional)" value={description} onChange={setDescription} />
                 <Button type="submit" className="h-11 rounded-full">
@@ -94,7 +93,7 @@ function Recompensas() {
                   {reward.active ? "Ativa" : "Inativa"}
                   <Switch
                     checked={reward.active}
-                    onCheckedChange={(active) => run((d) => setRewardActive(d, reward.id, active))}
+                    onCheckedChange={(active) => void attempt(() => api.setRewardActive(reward.id, active))}
                     aria-label={`Recompensa ${reward.name} ativa`}
                   />
                 </label>

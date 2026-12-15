@@ -1,8 +1,16 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { LayoutDashboard, Receipt, Store, Users } from "lucide-react";
 import { AreaShell, type NavItem } from "@/components/app/area-shell";
+import { appDataOptions } from "@/lib/store";
 
-export const Route = createFileRoute("/admin")({ component: AdminLayout });
+export const Route = createFileRoute("/_authenticated/admin")({
+  // Hides the screens from non-admins; the database refuses their reads and writes regardless.
+  beforeLoad: async ({ context }) => {
+    const data = await context.queryClient.ensureQueryData(appDataOptions);
+    if (!data.isAdmin) throw redirect({ to: "/" });
+  },
+  component: AdminLayout,
+});
 
 const nav: NavItem[] = [
   { to: "/admin", label: "Indicadores", icon: LayoutDashboard, exact: true },

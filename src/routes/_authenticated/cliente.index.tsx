@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/head";
 import { cardViews, currentCustomer } from "@/lib/selectors";
 import { useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/cliente/")({
+export const Route = createFileRoute("/_authenticated/cliente/")({
   head: () =>
     pageHead("Minha carteira — Selly", "Seus cartões fidelidade e selos acumulados em um só lugar."),
   component: Carteira,
@@ -50,7 +50,7 @@ function Carteira() {
         <EmptyState
           icon={Wallet}
           title="Sua carteira está vazia"
-          text={`Informe seu telefone (${customer.phone}) em um comércio participante para receber seu primeiro cartão.`}
+          text={`Informe seu telefone (${customer.phone}) em um comércio participante para receber seu primeiro cartão. Já recebeu um no balcão? Vincule pelo código em Cadastro.`}
         />
       ) : (
         <ul className="grid gap-5 sm:grid-cols-2">

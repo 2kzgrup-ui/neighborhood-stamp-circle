@@ -7,7 +7,7 @@ import { pageHead } from "@/lib/head";
 import { cardViews } from "@/lib/selectors";
 import { useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/cliente/cartao/$cardId")({
+export const Route = createFileRoute("/_authenticated/cliente/cartao/$cardId")({
   head: () => pageHead("Cartão fidelidade — Selly", "Selos, recompensa e histórico deste cartão."),
   component: CartaoPage,
 });
@@ -15,7 +15,9 @@ export const Route = createFileRoute("/cliente/cartao/$cardId")({
 function CartaoPage() {
   const { cardId } = Route.useParams();
   const data = useAppData();
-  const view = cardViews(data).find((item) => item.card.id === cardId);
+  const view = cardViews(data).find(
+    (item) => item.card.id === cardId && item.customer.id === data.session.customerId,
+  );
   const back = (
     <Button asChild variant="ghost" className="-ml-3 mb-4">
       <Link to="/cliente">

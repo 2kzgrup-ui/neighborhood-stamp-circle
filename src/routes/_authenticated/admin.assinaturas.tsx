@@ -9,11 +9,10 @@ import {
 } from "@/components/ui/select";
 import { formatMoney, planOf, PLANS, statusOf, SUBSCRIPTION_STATUSES } from "@/lib/catalog";
 import { pageHead } from "@/lib/head";
-import { setSubscription } from "@/lib/loyalty";
-import { run, useAppData } from "@/lib/store";
+import { api, attempt, useAppData } from "@/lib/store";
 import type { PlanId, SubscriptionStatus } from "@/lib/types";
 
-export const Route = createFileRoute("/admin/assinaturas")({
+export const Route = createFileRoute("/_authenticated/admin/assinaturas")({
   head: () =>
     pageHead("Assinaturas — Selly", "Controle o plano e a situação da assinatura de cada estabelecimento."),
   component: Assinaturas,
@@ -58,7 +57,9 @@ function Assinaturas() {
                 </span>
               </div>
               <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-md">
-                <Select value={e.plan} onValueChange={(plan) => run((d) => setSubscription(d, e.id, { plan: plan as PlanId }))}>
+                <Select value={e.plan} onValueChange={(value) =>
+                    void attempt(() => api.adminSetSubscription(e.id, value as PlanId, e.subscriptionStatus))
+                  }>
                   <SelectTrigger aria-label={`Plano de ${e.name}`} className="h-10">
                     <SelectValue />
                   </SelectTrigger>
@@ -73,7 +74,7 @@ function Assinaturas() {
                 <Select
                   value={e.subscriptionStatus}
                   onValueChange={(value) =>
-                    run((d) => setSubscription(d, e.id, { subscriptionStatus: value as SubscriptionStatus }))
+                    void attempt(() => api.adminSetSubscription(e.id, e.plan, value as SubscriptionStatus))
                   }
                 >
                   <SelectTrigger aria-label={`Situação de ${e.name}`} className="h-10">

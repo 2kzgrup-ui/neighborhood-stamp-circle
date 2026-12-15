@@ -39,20 +39,12 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { pageHead } from "@/lib/head";
-import {
-  addStamp,
-  findCustomerByPhone,
-  issueCard,
-  onlyDigits,
-  redeemReward,
-  registerCustomer,
-  removeStamp,
-} from "@/lib/loyalty";
-import { cardViews, currentEstablishment, type CardView } from "@/lib/selectors";
-import { attempt, run, useAppData } from "@/lib/store";
+import { onlyDigits } from "@/lib/catalog";
+import { cardViews, currentEstablishment, myRole, type CardView } from "@/lib/selectors";
+import { api, attempt, useAppData } from "@/lib/store";
 import type { Program } from "@/lib/types";
 
-export const Route = createFileRoute("/comerciante/clientes")({
+export const Route = createFileRoute("/_authenticated/comerciante/clientes")({
   head: () =>
     pageHead("Clientes — Selly", "Cadastre clientes no balcão, dê selos e resgate recompensas."),
   component: Clientes,
@@ -65,17 +57,12 @@ function NewCustomerDialog({ programs }: { programs: Program[] }) {
   const [email, setEmail] = useState("");
   const [programId, setProgramId] = useState(programs[0]?.id ?? "");
 
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
-    const ok = attempt(() => {
-      run((data) => {
-        const existing = findCustomerByPhone(data, phone);
-        const base = existing
-          ? { data, customer: existing }
-          : registerCustomer(data, { name, phone, email });
-        return issueCard(base.data, programId, base.customer.id);
-      });
-    }, "Cliente cadastrado e cartão emitido.");
+    const ok = await attempt(
+      () => api.registerCustomerInStore(programId, name, phone, email),
+      "Cliente cadastrado e cartão emitido.",
+    );
     if (ok) {
       setOpen(false);
       setName("");
@@ -95,7 +82,7 @@ function NewCustomerDialog({ programs }: { programs: Program[] }) {
         <DialogHeader>
           <DialogTitle>Cadastrar cliente no balcão</DialogTitle>
           <DialogDescription>
-            Se o telefone já estiver na Selly, o cartão é emitido para o cadastro existente.
+            Se o telefone já estiver na Selly, o cartão é emitido para o cadastro existente. O cliente vê o cartão na conta dele pelo e-mail informado ou pelo código do cartão.
           </DialogDescription>
         </DialogHeader>
         {programs.length === 0 ? (
@@ -107,7 +94,7 @@ function NewCustomerDialog({ programs }: { programs: Program[] }) {
             .
           </p>
         ) : (
-          <form onSubmit={submit} className="grid gap-4">
+          <form onSubmit={(event) => void submit(event)} className="grid gap-4">
             <TextField id="novo-nome" label="Nome" value={name} onChange={setName} required />
             <TextField id="novo-telefone" label="Telefone com DDD" type="tel" value={phone} onChange={setPhone} placeholder="(11) 90000-0000" required />
             <TextField id="novo-email" label="E-mail (opcional)" type="email" value={email} onChange={setEmail} />
@@ -147,6 +134,7 @@ function Clientes() {
   const [redeeming, setRedeeming] = useState<CardView | null>(null);
   if (!establishment) return <NoEstablishment />;
 
+  const canManage = myRole(data, establishment.id) !== "attendant";
   const programs = data.programs.filter((p) => p.establishmentId === establishment.id && p.active);
   const views = cardViews(data).filter((view) => view.establishment.id === establishment.id);
   const term = query.trim().toLowerCase();
@@ -162,11 +150,11 @@ function Clientes() {
     groups.set(view.customer.id, [...(groups.get(view.customer.id) ?? []), view]);
   }
 
-  function confirmRemoval(event: FormEvent) {
+  async function confirmRemoval(event: FormEvent) {
     event.preventDefault();
     if (!removing) return;
     const cardId = removing.card.id;
-    if (attempt(() => run((d) => removeStamp(d, cardId, reason)), "Selo removido.")) {
+    if (await attempt(() => api.removeStamp(cardId, reason), "Selo removido.")) {
       setRemoving(null);
       setReason("");
     }
@@ -221,8 +209,8 @@ function Clientes() {
                           <DropdownMenuItem
                             key={program.id}
                             onSelect={() =>
-                              attempt(
-                                () => run((d) => issueCard(d, program.id, customer.id)),
+                              void attempt(
+                                () => api.issueCard(program.id, customer.id),
                                 `Cartão ${program.name} emitido.`,
                               )
                             }
@@ -255,16 +243,18 @@ function Clientes() {
                         </p>
                       </div>
                       <div className="flex shrink-0 items-center gap-2">
-                        <Button
-                          variant="outline"
-                          size="icon"
-                          className="size-10 rounded-full"
-                          aria-label={`Remover selo de ${customer.name}, ${view.program.name}`}
-                          disabled={view.card.stamps === 0}
-                          onClick={() => setRemoving(view)}
-                        >
-                          <Minus />
-                        </Button>
+                        {canManage && (
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            className="size-10 rounded-full"
+                            aria-label={`Remover selo de ${customer.name}, ${view.program.name}`}
+                            disabled={view.card.stamps === 0}
+                            onClick={() => setRemoving(view)}
+                          >
+                            <Minus />
+                          </Button>
+                        )}
                         {view.complete ? (
                           <Button className="h-10 flex-1 rounded-full bg-brand px-5 text-brand-foreground hover:bg-brand/85" onClick={() => setRedeeming(view)}>
                             <Gift /> Resgatar
@@ -274,7 +264,7 @@ function Clientes() {
                             className="h-10 flex-1 rounded-full px-5"
                             aria-label={`Adicionar selo a ${customer.name}, ${view.program.name}`}
                             onClick={() =>
-                              attempt(() => run((d) => addStamp(d, view.card.id)), `Selo adicionado para ${customer.name}.`)
+                              void attempt(() => api.addStamp(view.card.id), `Selo adicionado para ${customer.name}.`)
                             }
                           >
                             <Plus /> Selo
@@ -299,7 +289,7 @@ function Clientes() {
               registrada no histórico com o motivo.
             </DialogDescription>
           </DialogHeader>
-          <form onSubmit={confirmRemoval} className="grid gap-4">
+          <form onSubmit={(event) => void confirmRemoval(event)} className="grid gap-4">
             <div className="grid gap-1.5">
               <Label htmlFor="motivo">Motivo da remoção</Label>
               <Textarea id="motivo" value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Ex.: selo lançado por engano" />
@@ -328,7 +318,7 @@ function Clientes() {
               onClick={() => {
                 if (!redeeming) return;
                 const cardId = redeeming.card.id;
-                attempt(() => run((d) => redeemReward(d, cardId)), "Recompensa resgatada.");
+                void attempt(() => api.redeemReward(cardId), "Recompensa resgatada.");
                 setRedeeming(null);
               }}
             >

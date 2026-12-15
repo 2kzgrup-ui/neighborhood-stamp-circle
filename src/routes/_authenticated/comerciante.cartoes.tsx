@@ -21,15 +21,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { THEMES } from "@/lib/catalog";
+import { MAX_STAMPS, MIN_STAMPS, THEMES } from "@/lib/catalog";
 import { pageHead } from "@/lib/head";
-import { createProgram, MAX_STAMPS, MIN_STAMPS, setProgramActive } from "@/lib/loyalty";
 import { currentEstablishment } from "@/lib/selectors";
-import { attempt, run, useAppData } from "@/lib/store";
+import { api, attempt, useAppData } from "@/lib/store";
 import type { CardTheme, Establishment, Reward } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/comerciante/cartoes")({
+export const Route = createFileRoute("/_authenticated/comerciante/cartoes")({
   head: () =>
     pageHead("Cartões fidelidade — Selly", "Crie cartões fidelidade personalizados para o seu estabelecimento."),
   component: Cartoes,
@@ -47,20 +46,18 @@ function NewProgramDialog({ establishment, rewards }: { establishment: Establish
     ? Math.min(Math.max(stampsRequired, MIN_STAMPS), MAX_STAMPS)
     : MIN_STAMPS;
 
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
-    const ok = attempt(
+    const ok = await attempt(
       () =>
-        run((data) =>
-          createProgram(data, {
-            establishmentId: establishment.id,
-            name,
-            description,
-            stampsRequired,
-            rewardId,
-            theme,
-          }),
-        ),
+        api.createProgram({
+          establishmentId: establishment.id,
+          name,
+          description,
+          stampsRequired,
+          rewardId,
+          theme,
+        }),
       "Cartão criado.",
     );
     if (ok) {
@@ -91,7 +88,7 @@ function NewProgramDialog({ establishment, rewards }: { establishment: Establish
             .
           </p>
         ) : (
-          <form onSubmit={submit} className="grid gap-4">
+          <form onSubmit={(event) => void submit(event)} className="grid gap-4">
             <LoyaltyCard
               establishmentName={establishment.name}
               programName={name || "Nome do cartão"}
@@ -187,7 +184,7 @@ function Cartoes() {
                     {program.active ? "Ativo" : "Pausado"}
                     <Switch
                       checked={program.active}
-                      onCheckedChange={(active) => run((d) => setProgramActive(d, program.id, active))}
+                      onCheckedChange={(active) => void attempt(() => api.setProgramActive(program.id, active))}
                       aria-label={`Cartão ${program.name} ativo`}
                     />
                   </label>

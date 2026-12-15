@@ -3,10 +3,10 @@ import { CreditCard, Gift, History, LayoutDashboard, Plus, Store, Users } from "
 import { AreaShell, type NavItem } from "@/components/app/area-shell";
 import { Switcher } from "@/components/app/bits";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
-import { currentEstablishment } from "@/lib/selectors";
-import { setSession, useAppData } from "@/lib/store";
+import { currentEstablishment, myEstablishments } from "@/lib/selectors";
+import { selectEstablishment, useAppData } from "@/lib/store";
 
-export const Route = createFileRoute("/comerciante")({ component: ComercianteLayout });
+export const Route = createFileRoute("/_authenticated/comerciante")({ component: ComercianteLayout });
 
 const nav: NavItem[] = [
   { to: "/comerciante", label: "Painel", icon: LayoutDashboard, exact: true },
@@ -27,9 +27,9 @@ function ComercianteLayout() {
       headerRight={
         <Switcher
           label="Trocar de estabelecimento"
-          items={data.establishments}
+          items={myEstablishments(data)}
           currentId={data.session.establishmentId}
-          onSelect={(establishmentId) => setSession({ establishmentId })}
+          onSelect={selectEstablishment}
           footer={
             <DropdownMenuItem asChild>
               <Link to="/comerciante/estabelecimento">

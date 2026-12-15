@@ -9,7 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { CATEGORIES } from "@/lib/catalog";
-import type { EstablishmentInput } from "@/lib/loyalty";
+import type { EstablishmentInput } from "@/lib/types";
 import { TextField } from "./bits";
 
 const empty: EstablishmentInput = {

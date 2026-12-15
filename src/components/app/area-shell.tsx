@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeftRight, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { AccountMenu } from "./account-menu";
 import { Logo } from "./logo";
 
 export type NavTo =
@@ -76,13 +77,12 @@ export function AreaShell({
               </Link>
               <span className="truncate text-sm font-medium text-muted-foreground">{area}</span>
             </div>
-            {headerRight}
+            <div className="flex items-center gap-2">
+              {headerRight}
+              <AccountMenu />
+            </div>
           </div>
         </header>
-        <p className="border-b bg-secondary px-4 py-2 text-center text-xs text-muted-foreground md:px-8">
-          Demonstração: os dados ficam salvos só neste navegador. Login e pagamentos ainda não
-          estão conectados.
-        </p>
         <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-6 md:px-8 md:pb-16 md:pt-10">
           {children}
         </main>

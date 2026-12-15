@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, LayoutDashboard, Store, Wallet } from "lucide-react";
+import { AccountMenu } from "@/components/app/account-menu";
 import { IntegrationsPanel } from "@/components/app/bits";
 import { Logo } from "@/components/app/logo";
 import { LoyaltyCard } from "@/components/app/loyalty-card";
@@ -47,9 +48,7 @@ function Home() {
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <Logo />
-        <Button asChild variant="outline" className="rounded-full">
-          <Link to="/comerciante">Área do comerciante</Link>
-        </Button>
+        <AccountMenu />
       </header>
 
       <main>
@@ -144,7 +143,7 @@ function Home() {
       </main>
 
       <footer className="border-t px-5 py-8 text-center text-sm text-muted-foreground">
-        Selly · versão de demonstração: os dados ficam salvos só neste navegador.
+        Selly · fidelidade digital para o comércio local.
       </footer>
     </div>
   );

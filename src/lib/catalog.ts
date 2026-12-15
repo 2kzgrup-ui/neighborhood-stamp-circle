@@ -1,4 +1,14 @@
-import type { CardTheme, MovementType, PlanId, SubscriptionStatus } from "./types";
+import type { CardTheme, MovementType, PlanId, StaffRole, SubscriptionStatus } from "./types";
+
+export const MIN_STAMPS = 3;
+export const MAX_STAMPS = 20;
+export const onlyDigits = (value: string) => value.replace(/\D/g, "");
+
+export const STAFF_ROLES: Record<StaffRole, string> = {
+  owner: "Responsável",
+  manager: "Gerente",
+  attendant: "Atendente",
+};
 
 export const PLANS: { id: PlanId; name: string; price: number }[] = [
   { id: "gratis", name: "Grátis", price: 0 },

@@ -10,181 +10,230 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
-import { Route as ClienteRouteImport } from './routes/cliente'
-import { Route as ComercianteRouteImport } from './routes/comerciante'
-import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as AdminAssinaturasRouteImport } from './routes/admin.assinaturas'
-import { Route as AdminClientesRouteImport } from './routes/admin.clientes'
-import { Route as AdminEstabelecimentosRouteImport } from './routes/admin.estabelecimentos'
-import { Route as ClienteIndexRouteImport } from './routes/cliente.index'
-import { Route as ClienteCadastroRouteImport } from './routes/cliente.cadastro'
-import { Route as ClienteRecompensasRouteImport } from './routes/cliente.recompensas'
-import { Route as ComercianteIndexRouteImport } from './routes/comerciante.index'
-import { Route as ComercianteCartoesRouteImport } from './routes/comerciante.cartoes'
-import { Route as ComercianteClientesRouteImport } from './routes/comerciante.clientes'
-import { Route as ComercianteEstabelecimentoRouteImport } from './routes/comerciante.estabelecimento'
-import { Route as ComercianteHistoricoRouteImport } from './routes/comerciante.historico'
-import { Route as ComercianteRecompensasRouteImport } from './routes/comerciante.recompensas'
-import { Route as ClienteCartaoCardIdRouteImport } from './routes/cliente.cartao.$cardId'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedClienteRouteImport } from './routes/_authenticated/cliente'
+import { Route as AuthenticatedComercianteRouteImport } from './routes/_authenticated/comerciante'
+import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminAssinaturasRouteImport } from './routes/_authenticated/admin.assinaturas'
+import { Route as AuthenticatedAdminClientesRouteImport } from './routes/_authenticated/admin.clientes'
+import { Route as AuthenticatedAdminEstabelecimentosRouteImport } from './routes/_authenticated/admin.estabelecimentos'
+import { Route as AuthenticatedClienteIndexRouteImport } from './routes/_authenticated/cliente.index'
+import { Route as AuthenticatedClienteCadastroRouteImport } from './routes/_authenticated/cliente.cadastro'
+import { Route as AuthenticatedClienteRecompensasRouteImport } from './routes/_authenticated/cliente.recompensas'
+import { Route as AuthenticatedComercianteIndexRouteImport } from './routes/_authenticated/comerciante.index'
+import { Route as AuthenticatedComercianteCartoesRouteImport } from './routes/_authenticated/comerciante.cartoes'
+import { Route as AuthenticatedComercianteClientesRouteImport } from './routes/_authenticated/comerciante.clientes'
+import { Route as AuthenticatedComercianteEstabelecimentoRouteImport } from './routes/_authenticated/comerciante.estabelecimento'
+import { Route as AuthenticatedComercianteHistoricoRouteImport } from './routes/_authenticated/comerciante.historico'
+import { Route as AuthenticatedComercianteRecompensasRouteImport } from './routes/_authenticated/comerciante.recompensas'
+import { Route as AuthenticatedClienteCartaoCardIdRouteImport } from './routes/_authenticated/cliente.cartao.$cardId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ClienteRoute = ClienteRouteImport.update({
+const AuthenticatedClienteRoute = AuthenticatedClienteRouteImport.update({
   id: '/cliente',
   path: '/cliente',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ComercianteRoute = ComercianteRouteImport.update({
-  id: '/comerciante',
-  path: '/comerciante',
-  getParentRoute: () => rootRouteImport,
+const AuthenticatedComercianteRoute =
+  AuthenticatedComercianteRouteImport.update({
+    id: '/comerciante',
+    path: '/comerciante',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AdminIndexRoute = AdminIndexRouteImport.update({
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
-const AdminAssinaturasRoute = AdminAssinaturasRouteImport.update({
-  id: '/assinaturas',
-  path: '/assinaturas',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminClientesRoute = AdminClientesRouteImport.update({
-  id: '/clientes',
-  path: '/clientes',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminEstabelecimentosRoute = AdminEstabelecimentosRouteImport.update({
-  id: '/estabelecimentos',
-  path: '/estabelecimentos',
-  getParentRoute: () => AdminRoute,
-} as any)
-const ClienteIndexRoute = ClienteIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ClienteRoute,
-} as any)
-const ClienteCadastroRoute = ClienteCadastroRouteImport.update({
-  id: '/cadastro',
-  path: '/cadastro',
-  getParentRoute: () => ClienteRoute,
-} as any)
-const ClienteRecompensasRoute = ClienteRecompensasRouteImport.update({
-  id: '/recompensas',
-  path: '/recompensas',
-  getParentRoute: () => ClienteRoute,
-} as any)
-const ComercianteIndexRoute = ComercianteIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ComercianteRoute,
-} as any)
-const ComercianteCartoesRoute = ComercianteCartoesRouteImport.update({
-  id: '/cartoes',
-  path: '/cartoes',
-  getParentRoute: () => ComercianteRoute,
-} as any)
-const ComercianteClientesRoute = ComercianteClientesRouteImport.update({
-  id: '/clientes',
-  path: '/clientes',
-  getParentRoute: () => ComercianteRoute,
-} as any)
-const ComercianteEstabelecimentoRoute =
-  ComercianteEstabelecimentoRouteImport.update({
+const AuthenticatedAdminAssinaturasRoute =
+  AuthenticatedAdminAssinaturasRouteImport.update({
+    id: '/assinaturas',
+    path: '/assinaturas',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminClientesRoute =
+  AuthenticatedAdminClientesRouteImport.update({
+    id: '/clientes',
+    path: '/clientes',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminEstabelecimentosRoute =
+  AuthenticatedAdminEstabelecimentosRouteImport.update({
+    id: '/estabelecimentos',
+    path: '/estabelecimentos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedClienteIndexRoute =
+  AuthenticatedClienteIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedClienteRoute,
+  } as any)
+const AuthenticatedClienteCadastroRoute =
+  AuthenticatedClienteCadastroRouteImport.update({
+    id: '/cadastro',
+    path: '/cadastro',
+    getParentRoute: () => AuthenticatedClienteRoute,
+  } as any)
+const AuthenticatedClienteRecompensasRoute =
+  AuthenticatedClienteRecompensasRouteImport.update({
+    id: '/recompensas',
+    path: '/recompensas',
+    getParentRoute: () => AuthenticatedClienteRoute,
+  } as any)
+const AuthenticatedComercianteIndexRoute =
+  AuthenticatedComercianteIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedComercianteRoute,
+  } as any)
+const AuthenticatedComercianteCartoesRoute =
+  AuthenticatedComercianteCartoesRouteImport.update({
+    id: '/cartoes',
+    path: '/cartoes',
+    getParentRoute: () => AuthenticatedComercianteRoute,
+  } as any)
+const AuthenticatedComercianteClientesRoute =
+  AuthenticatedComercianteClientesRouteImport.update({
+    id: '/clientes',
+    path: '/clientes',
+    getParentRoute: () => AuthenticatedComercianteRoute,
+  } as any)
+const AuthenticatedComercianteEstabelecimentoRoute =
+  AuthenticatedComercianteEstabelecimentoRouteImport.update({
     id: '/estabelecimento',
     path: '/estabelecimento',
-    getParentRoute: () => ComercianteRoute,
+    getParentRoute: () => AuthenticatedComercianteRoute,
   } as any)
-const ComercianteHistoricoRoute = ComercianteHistoricoRouteImport.update({
-  id: '/historico',
-  path: '/historico',
-  getParentRoute: () => ComercianteRoute,
-} as any)
-const ComercianteRecompensasRoute = ComercianteRecompensasRouteImport.update({
-  id: '/recompensas',
-  path: '/recompensas',
-  getParentRoute: () => ComercianteRoute,
-} as any)
-const ClienteCartaoCardIdRoute = ClienteCartaoCardIdRouteImport.update({
-  id: '/cartao/$cardId',
-  path: '/cartao/$cardId',
-  getParentRoute: () => ClienteRoute,
-} as any)
+const AuthenticatedComercianteHistoricoRoute =
+  AuthenticatedComercianteHistoricoRouteImport.update({
+    id: '/historico',
+    path: '/historico',
+    getParentRoute: () => AuthenticatedComercianteRoute,
+  } as any)
+const AuthenticatedComercianteRecompensasRoute =
+  AuthenticatedComercianteRecompensasRouteImport.update({
+    id: '/recompensas',
+    path: '/recompensas',
+    getParentRoute: () => AuthenticatedComercianteRoute,
+  } as any)
+const AuthenticatedClienteCartaoCardIdRoute =
+  AuthenticatedClienteCartaoCardIdRouteImport.update({
+    id: '/cartao/$cardId',
+    path: '/cartao/$cardId',
+    getParentRoute: () => AuthenticatedClienteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/cliente': typeof ClienteRouteWithChildren
-  '/comerciante': typeof ComercianteRouteWithChildren
-  '/admin/assinaturas': typeof AdminAssinaturasRoute
-  '/admin/clientes': typeof AdminClientesRoute
-  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
-  '/cliente/cadastro': typeof ClienteCadastroRoute
-  '/cliente/recompensas': typeof ClienteRecompensasRoute
-  '/comerciante/cartoes': typeof ComercianteCartoesRoute
-  '/comerciante/clientes': typeof ComercianteClientesRoute
-  '/comerciante/estabelecimento': typeof ComercianteEstabelecimentoRoute
-  '/comerciante/historico': typeof ComercianteHistoricoRoute
-  '/comerciante/recompensas': typeof ComercianteRecompensasRoute
-  '/admin/': typeof AdminIndexRoute
-  '/cliente/': typeof ClienteIndexRoute
-  '/comerciante/': typeof ComercianteIndexRoute
-  '/cliente/cartao/$cardId': typeof ClienteCartaoCardIdRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/cliente': typeof AuthenticatedClienteRouteWithChildren
+  '/comerciante': typeof AuthenticatedComercianteRouteWithChildren
+  '/conta': typeof AuthenticatedContaRoute
+  '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
+  '/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/admin/estabelecimentos': typeof AuthenticatedAdminEstabelecimentosRoute
+  '/cliente/cadastro': typeof AuthenticatedClienteCadastroRoute
+  '/cliente/recompensas': typeof AuthenticatedClienteRecompensasRoute
+  '/comerciante/cartoes': typeof AuthenticatedComercianteCartoesRoute
+  '/comerciante/clientes': typeof AuthenticatedComercianteClientesRoute
+  '/comerciante/estabelecimento': typeof AuthenticatedComercianteEstabelecimentoRoute
+  '/comerciante/historico': typeof AuthenticatedComercianteHistoricoRoute
+  '/comerciante/recompensas': typeof AuthenticatedComercianteRecompensasRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/cliente/': typeof AuthenticatedClienteIndexRoute
+  '/comerciante/': typeof AuthenticatedComercianteIndexRoute
+  '/cliente/cartao/$cardId': typeof AuthenticatedClienteCartaoCardIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin/assinaturas': typeof AdminAssinaturasRoute
-  '/admin/clientes': typeof AdminClientesRoute
-  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
-  '/cliente/cadastro': typeof ClienteCadastroRoute
-  '/cliente/recompensas': typeof ClienteRecompensasRoute
-  '/comerciante/cartoes': typeof ComercianteCartoesRoute
-  '/comerciante/clientes': typeof ComercianteClientesRoute
-  '/comerciante/estabelecimento': typeof ComercianteEstabelecimentoRoute
-  '/comerciante/historico': typeof ComercianteHistoricoRoute
-  '/comerciante/recompensas': typeof ComercianteRecompensasRoute
-  '/admin': typeof AdminIndexRoute
-  '/cliente': typeof ClienteIndexRoute
-  '/comerciante': typeof ComercianteIndexRoute
-  '/cliente/cartao/$cardId': typeof ClienteCartaoCardIdRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/conta': typeof AuthenticatedContaRoute
+  '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
+  '/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/admin/estabelecimentos': typeof AuthenticatedAdminEstabelecimentosRoute
+  '/cliente/cadastro': typeof AuthenticatedClienteCadastroRoute
+  '/cliente/recompensas': typeof AuthenticatedClienteRecompensasRoute
+  '/comerciante/cartoes': typeof AuthenticatedComercianteCartoesRoute
+  '/comerciante/clientes': typeof AuthenticatedComercianteClientesRoute
+  '/comerciante/estabelecimento': typeof AuthenticatedComercianteEstabelecimentoRoute
+  '/comerciante/historico': typeof AuthenticatedComercianteHistoricoRoute
+  '/comerciante/recompensas': typeof AuthenticatedComercianteRecompensasRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
+  '/cliente': typeof AuthenticatedClienteIndexRoute
+  '/comerciante': typeof AuthenticatedComercianteIndexRoute
+  '/cliente/cartao/$cardId': typeof AuthenticatedClienteCartaoCardIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteWithChildren
-  '/cliente': typeof ClienteRouteWithChildren
-  '/comerciante': typeof ComercianteRouteWithChildren
-  '/admin/assinaturas': typeof AdminAssinaturasRoute
-  '/admin/clientes': typeof AdminClientesRoute
-  '/admin/estabelecimentos': typeof AdminEstabelecimentosRoute
-  '/cliente/cadastro': typeof ClienteCadastroRoute
-  '/cliente/recompensas': typeof ClienteRecompensasRoute
-  '/comerciante/cartoes': typeof ComercianteCartoesRoute
-  '/comerciante/clientes': typeof ComercianteClientesRoute
-  '/comerciante/estabelecimento': typeof ComercianteEstabelecimentoRoute
-  '/comerciante/historico': typeof ComercianteHistoricoRoute
-  '/comerciante/recompensas': typeof ComercianteRecompensasRoute
-  '/admin/': typeof AdminIndexRoute
-  '/cliente/': typeof ClienteIndexRoute
-  '/comerciante/': typeof ComercianteIndexRoute
-  '/cliente/cartao/$cardId': typeof ClienteCartaoCardIdRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/cliente': typeof AuthenticatedClienteRouteWithChildren
+  '/_authenticated/comerciante': typeof AuthenticatedComercianteRouteWithChildren
+  '/_authenticated/conta': typeof AuthenticatedContaRoute
+  '/_authenticated/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
+  '/_authenticated/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/_authenticated/admin/estabelecimentos': typeof AuthenticatedAdminEstabelecimentosRoute
+  '/_authenticated/cliente/cadastro': typeof AuthenticatedClienteCadastroRoute
+  '/_authenticated/cliente/recompensas': typeof AuthenticatedClienteRecompensasRoute
+  '/_authenticated/comerciante/cartoes': typeof AuthenticatedComercianteCartoesRoute
+  '/_authenticated/comerciante/clientes': typeof AuthenticatedComercianteClientesRoute
+  '/_authenticated/comerciante/estabelecimento': typeof AuthenticatedComercianteEstabelecimentoRoute
+  '/_authenticated/comerciante/historico': typeof AuthenticatedComercianteHistoricoRoute
+  '/_authenticated/comerciante/recompensas': typeof AuthenticatedComercianteRecompensasRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/_authenticated/cliente/': typeof AuthenticatedClienteIndexRoute
+  '/_authenticated/comerciante/': typeof AuthenticatedComercianteIndexRoute
+  '/_authenticated/cliente/cartao/$cardId': typeof AuthenticatedClienteCartaoCardIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
+    | '/reset-password'
     | '/admin'
     | '/cliente'
     | '/comerciante'
+    | '/conta'
     | '/admin/assinaturas'
     | '/admin/clientes'
     | '/admin/estabelecimentos'
@@ -202,6 +251,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/conta'
     | '/admin/assinaturas'
     | '/admin/clientes'
     | '/admin/estabelecimentos'
@@ -219,30 +271,34 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
-    | '/admin'
-    | '/cliente'
-    | '/comerciante'
-    | '/admin/assinaturas'
-    | '/admin/clientes'
-    | '/admin/estabelecimentos'
-    | '/cliente/cadastro'
-    | '/cliente/recompensas'
-    | '/comerciante/cartoes'
-    | '/comerciante/clientes'
-    | '/comerciante/estabelecimento'
-    | '/comerciante/historico'
-    | '/comerciante/recompensas'
-    | '/admin/'
-    | '/cliente/'
-    | '/comerciante/'
-    | '/cliente/cartao/$cardId'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/admin'
+    | '/_authenticated/cliente'
+    | '/_authenticated/comerciante'
+    | '/_authenticated/conta'
+    | '/_authenticated/admin/assinaturas'
+    | '/_authenticated/admin/clientes'
+    | '/_authenticated/admin/estabelecimentos'
+    | '/_authenticated/cliente/cadastro'
+    | '/_authenticated/cliente/recompensas'
+    | '/_authenticated/comerciante/cartoes'
+    | '/_authenticated/comerciante/clientes'
+    | '/_authenticated/comerciante/estabelecimento'
+    | '/_authenticated/comerciante/historico'
+    | '/_authenticated/comerciante/recompensas'
+    | '/_authenticated/admin/'
+    | '/_authenticated/cliente/'
+    | '/_authenticated/comerciante/'
+    | '/_authenticated/cliente/cartao/$cardId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRouteWithChildren
-  ClienteRoute: typeof ClienteRouteWithChildren
-  ComercianteRoute: typeof ComercianteRouteWithChildren
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -254,188 +310,241 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
       path: '/admin'
       fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/cliente': {
-      id: '/cliente'
+    '/_authenticated/cliente': {
+      id: '/_authenticated/cliente'
       path: '/cliente'
       fullPath: '/cliente'
-      preLoaderRoute: typeof ClienteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedClienteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/comerciante': {
-      id: '/comerciante'
+    '/_authenticated/comerciante': {
+      id: '/_authenticated/comerciante'
       path: '/comerciante'
       fullPath: '/comerciante'
-      preLoaderRoute: typeof ComercianteRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedComercianteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/admin/': {
-      id: '/admin/'
+    '/_authenticated/conta': {
+      id: '/_authenticated/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof AuthenticatedContaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
       path: '/'
       fullPath: '/admin/'
-      preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/admin/assinaturas': {
-      id: '/admin/assinaturas'
+    '/_authenticated/admin/assinaturas': {
+      id: '/_authenticated/admin/assinaturas'
       path: '/assinaturas'
       fullPath: '/admin/assinaturas'
-      preLoaderRoute: typeof AdminAssinaturasRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminAssinaturasRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/admin/clientes': {
-      id: '/admin/clientes'
+    '/_authenticated/admin/clientes': {
+      id: '/_authenticated/admin/clientes'
       path: '/clientes'
       fullPath: '/admin/clientes'
-      preLoaderRoute: typeof AdminClientesRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminClientesRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/admin/estabelecimentos': {
-      id: '/admin/estabelecimentos'
+    '/_authenticated/admin/estabelecimentos': {
+      id: '/_authenticated/admin/estabelecimentos'
       path: '/estabelecimentos'
       fullPath: '/admin/estabelecimentos'
-      preLoaderRoute: typeof AdminEstabelecimentosRouteImport
-      parentRoute: typeof AdminRoute
+      preLoaderRoute: typeof AuthenticatedAdminEstabelecimentosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
     }
-    '/cliente/': {
-      id: '/cliente/'
+    '/_authenticated/cliente/': {
+      id: '/_authenticated/cliente/'
       path: '/'
       fullPath: '/cliente/'
-      preLoaderRoute: typeof ClienteIndexRouteImport
-      parentRoute: typeof ClienteRoute
+      preLoaderRoute: typeof AuthenticatedClienteIndexRouteImport
+      parentRoute: typeof AuthenticatedClienteRoute
     }
-    '/cliente/cadastro': {
-      id: '/cliente/cadastro'
+    '/_authenticated/cliente/cadastro': {
+      id: '/_authenticated/cliente/cadastro'
       path: '/cadastro'
       fullPath: '/cliente/cadastro'
-      preLoaderRoute: typeof ClienteCadastroRouteImport
-      parentRoute: typeof ClienteRoute
+      preLoaderRoute: typeof AuthenticatedClienteCadastroRouteImport
+      parentRoute: typeof AuthenticatedClienteRoute
     }
-    '/cliente/recompensas': {
-      id: '/cliente/recompensas'
+    '/_authenticated/cliente/recompensas': {
+      id: '/_authenticated/cliente/recompensas'
       path: '/recompensas'
       fullPath: '/cliente/recompensas'
-      preLoaderRoute: typeof ClienteRecompensasRouteImport
-      parentRoute: typeof ClienteRoute
+      preLoaderRoute: typeof AuthenticatedClienteRecompensasRouteImport
+      parentRoute: typeof AuthenticatedClienteRoute
     }
-    '/comerciante/': {
-      id: '/comerciante/'
+    '/_authenticated/comerciante/': {
+      id: '/_authenticated/comerciante/'
       path: '/'
       fullPath: '/comerciante/'
-      preLoaderRoute: typeof ComercianteIndexRouteImport
-      parentRoute: typeof ComercianteRoute
+      preLoaderRoute: typeof AuthenticatedComercianteIndexRouteImport
+      parentRoute: typeof AuthenticatedComercianteRoute
     }
-    '/comerciante/cartoes': {
-      id: '/comerciante/cartoes'
+    '/_authenticated/comerciante/cartoes': {
+      id: '/_authenticated/comerciante/cartoes'
       path: '/cartoes'
       fullPath: '/comerciante/cartoes'
-      preLoaderRoute: typeof ComercianteCartoesRouteImport
-      parentRoute: typeof ComercianteRoute
+      preLoaderRoute: typeof AuthenticatedComercianteCartoesRouteImport
+      parentRoute: typeof AuthenticatedComercianteRoute
     }
-    '/comerciante/clientes': {
-      id: '/comerciante/clientes'
+    '/_authenticated/comerciante/clientes': {
+      id: '/_authenticated/comerciante/clientes'
       path: '/clientes'
       fullPath: '/comerciante/clientes'
-      preLoaderRoute: typeof ComercianteClientesRouteImport
-      parentRoute: typeof ComercianteRoute
+      preLoaderRoute: typeof AuthenticatedComercianteClientesRouteImport
+      parentRoute: typeof AuthenticatedComercianteRoute
     }
-    '/comerciante/estabelecimento': {
-      id: '/comerciante/estabelecimento'
+    '/_authenticated/comerciante/estabelecimento': {
+      id: '/_authenticated/comerciante/estabelecimento'
       path: '/estabelecimento'
       fullPath: '/comerciante/estabelecimento'
-      preLoaderRoute: typeof ComercianteEstabelecimentoRouteImport
-      parentRoute: typeof ComercianteRoute
+      preLoaderRoute: typeof AuthenticatedComercianteEstabelecimentoRouteImport
+      parentRoute: typeof AuthenticatedComercianteRoute
     }
-    '/comerciante/historico': {
-      id: '/comerciante/historico'
+    '/_authenticated/comerciante/historico': {
+      id: '/_authenticated/comerciante/historico'
       path: '/historico'
       fullPath: '/comerciante/historico'
-      preLoaderRoute: typeof ComercianteHistoricoRouteImport
-      parentRoute: typeof ComercianteRoute
+      preLoaderRoute: typeof AuthenticatedComercianteHistoricoRouteImport
+      parentRoute: typeof AuthenticatedComercianteRoute
     }
-    '/comerciante/recompensas': {
-      id: '/comerciante/recompensas'
+    '/_authenticated/comerciante/recompensas': {
+      id: '/_authenticated/comerciante/recompensas'
       path: '/recompensas'
       fullPath: '/comerciante/recompensas'
-      preLoaderRoute: typeof ComercianteRecompensasRouteImport
-      parentRoute: typeof ComercianteRoute
+      preLoaderRoute: typeof AuthenticatedComercianteRecompensasRouteImport
+      parentRoute: typeof AuthenticatedComercianteRoute
     }
-    '/cliente/cartao/$cardId': {
-      id: '/cliente/cartao/$cardId'
+    '/_authenticated/cliente/cartao/$cardId': {
+      id: '/_authenticated/cliente/cartao/$cardId'
       path: '/cartao/$cardId'
       fullPath: '/cliente/cartao/$cardId'
-      preLoaderRoute: typeof ClienteCartaoCardIdRouteImport
-      parentRoute: typeof ClienteRoute
+      preLoaderRoute: typeof AuthenticatedClienteCartaoCardIdRouteImport
+      parentRoute: typeof AuthenticatedClienteRoute
     }
   }
 }
 
-interface AdminRouteChildren {
-  AdminAssinaturasRoute: typeof AdminAssinaturasRoute
-  AdminClientesRoute: typeof AdminClientesRoute
-  AdminEstabelecimentosRoute: typeof AdminEstabelecimentosRoute
-  AdminIndexRoute: typeof AdminIndexRoute
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAssinaturasRoute: typeof AuthenticatedAdminAssinaturasRoute
+  AuthenticatedAdminClientesRoute: typeof AuthenticatedAdminClientesRoute
+  AuthenticatedAdminEstabelecimentosRoute: typeof AuthenticatedAdminEstabelecimentosRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
-const AdminRouteChildren: AdminRouteChildren = {
-  AdminAssinaturasRoute: AdminAssinaturasRoute,
-  AdminClientesRoute: AdminClientesRoute,
-  AdminEstabelecimentosRoute: AdminEstabelecimentosRoute,
-  AdminIndexRoute: AdminIndexRoute,
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAssinaturasRoute: AuthenticatedAdminAssinaturasRoute,
+  AuthenticatedAdminClientesRoute: AuthenticatedAdminClientesRoute,
+  AuthenticatedAdminEstabelecimentosRoute:
+    AuthenticatedAdminEstabelecimentosRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
-const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
 
-interface ClienteRouteChildren {
-  ClienteCadastroRoute: typeof ClienteCadastroRoute
-  ClienteRecompensasRoute: typeof ClienteRecompensasRoute
-  ClienteIndexRoute: typeof ClienteIndexRoute
-  ClienteCartaoCardIdRoute: typeof ClienteCartaoCardIdRoute
+interface AuthenticatedClienteRouteChildren {
+  AuthenticatedClienteCadastroRoute: typeof AuthenticatedClienteCadastroRoute
+  AuthenticatedClienteRecompensasRoute: typeof AuthenticatedClienteRecompensasRoute
+  AuthenticatedClienteIndexRoute: typeof AuthenticatedClienteIndexRoute
+  AuthenticatedClienteCartaoCardIdRoute: typeof AuthenticatedClienteCartaoCardIdRoute
 }
 
-const ClienteRouteChildren: ClienteRouteChildren = {
-  ClienteCadastroRoute: ClienteCadastroRoute,
-  ClienteRecompensasRoute: ClienteRecompensasRoute,
-  ClienteIndexRoute: ClienteIndexRoute,
-  ClienteCartaoCardIdRoute: ClienteCartaoCardIdRoute,
+const AuthenticatedClienteRouteChildren: AuthenticatedClienteRouteChildren = {
+  AuthenticatedClienteCadastroRoute: AuthenticatedClienteCadastroRoute,
+  AuthenticatedClienteRecompensasRoute: AuthenticatedClienteRecompensasRoute,
+  AuthenticatedClienteIndexRoute: AuthenticatedClienteIndexRoute,
+  AuthenticatedClienteCartaoCardIdRoute: AuthenticatedClienteCartaoCardIdRoute,
 }
 
-const ClienteRouteWithChildren =
-  ClienteRoute._addFileChildren(ClienteRouteChildren)
+const AuthenticatedClienteRouteWithChildren =
+  AuthenticatedClienteRoute._addFileChildren(AuthenticatedClienteRouteChildren)
 
-interface ComercianteRouteChildren {
-  ComercianteCartoesRoute: typeof ComercianteCartoesRoute
-  ComercianteClientesRoute: typeof ComercianteClientesRoute
-  ComercianteEstabelecimentoRoute: typeof ComercianteEstabelecimentoRoute
-  ComercianteHistoricoRoute: typeof ComercianteHistoricoRoute
-  ComercianteRecompensasRoute: typeof ComercianteRecompensasRoute
-  ComercianteIndexRoute: typeof ComercianteIndexRoute
+interface AuthenticatedComercianteRouteChildren {
+  AuthenticatedComercianteCartoesRoute: typeof AuthenticatedComercianteCartoesRoute
+  AuthenticatedComercianteClientesRoute: typeof AuthenticatedComercianteClientesRoute
+  AuthenticatedComercianteEstabelecimentoRoute: typeof AuthenticatedComercianteEstabelecimentoRoute
+  AuthenticatedComercianteHistoricoRoute: typeof AuthenticatedComercianteHistoricoRoute
+  AuthenticatedComercianteRecompensasRoute: typeof AuthenticatedComercianteRecompensasRoute
+  AuthenticatedComercianteIndexRoute: typeof AuthenticatedComercianteIndexRoute
 }
 
-const ComercianteRouteChildren: ComercianteRouteChildren = {
-  ComercianteCartoesRoute: ComercianteCartoesRoute,
-  ComercianteClientesRoute: ComercianteClientesRoute,
-  ComercianteEstabelecimentoRoute: ComercianteEstabelecimentoRoute,
-  ComercianteHistoricoRoute: ComercianteHistoricoRoute,
-  ComercianteRecompensasRoute: ComercianteRecompensasRoute,
-  ComercianteIndexRoute: ComercianteIndexRoute,
+const AuthenticatedComercianteRouteChildren: AuthenticatedComercianteRouteChildren =
+  {
+    AuthenticatedComercianteCartoesRoute: AuthenticatedComercianteCartoesRoute,
+    AuthenticatedComercianteClientesRoute:
+      AuthenticatedComercianteClientesRoute,
+    AuthenticatedComercianteEstabelecimentoRoute:
+      AuthenticatedComercianteEstabelecimentoRoute,
+    AuthenticatedComercianteHistoricoRoute:
+      AuthenticatedComercianteHistoricoRoute,
+    AuthenticatedComercianteRecompensasRoute:
+      AuthenticatedComercianteRecompensasRoute,
+    AuthenticatedComercianteIndexRoute: AuthenticatedComercianteIndexRoute,
+  }
+
+const AuthenticatedComercianteRouteWithChildren =
+  AuthenticatedComercianteRoute._addFileChildren(
+    AuthenticatedComercianteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedClienteRoute: typeof AuthenticatedClienteRouteWithChildren
+  AuthenticatedComercianteRoute: typeof AuthenticatedComercianteRouteWithChildren
+  AuthenticatedContaRoute: typeof AuthenticatedContaRoute
 }
 
-const ComercianteRouteWithChildren = ComercianteRoute._addFileChildren(
-  ComercianteRouteChildren,
-)
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedClienteRoute: AuthenticatedClienteRouteWithChildren,
+  AuthenticatedComercianteRoute: AuthenticatedComercianteRouteWithChildren,
+  AuthenticatedContaRoute: AuthenticatedContaRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRouteWithChildren,
-  ClienteRoute: ClienteRouteWithChildren,
-  ComercianteRoute: ComercianteRouteWithChildren,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
